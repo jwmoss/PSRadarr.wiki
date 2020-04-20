@@ -1,4 +1,4 @@
-# Common use-cases with PSRadarr
+# Common ways to use PSRadarr
 
 ## Get all movies in your library
 
