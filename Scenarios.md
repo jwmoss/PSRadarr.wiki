@@ -79,3 +79,19 @@ $Splat = @{
 Add-RadarrMovie @Splat
 
 ```
+
+## Sync source library with destination library, search for the movies, add them as monitored, set destination profile to 5, and only sync the first 50 results (if applicable)
+
+```PowerShell
+
+Set-RadarrConfig -URL "http://radarr.domain.local:7878/api" -API "12345"
+
+$non4kmovies = Get-RadarrMovie
+
+Set-RadarrConfig -URL "http://radarr4k.domain.local:7878/api" -API "54321"
+
+$4kmovies = Get-RadarrMovie
+
+Sync-RadarrInstance -Source $non4kmovies -Destination $4kmovies -DestinationProfileID "5" -Max 50 -Monitored -SearchForMovie
+
+```
